@@ -12,7 +12,12 @@ async function request(path, options = {}) {
     throw { status: 0, message: "No se pudo conectar con la API. Verifique la URL o su conexión." };
   }
   if (!res.ok) {
-    throw { status: res.status, message: `La API respondió con error ${res.status}.` };
+    let detalle = `La API respondió con error ${res.status}.`;
+    try {
+      const errJson = await res.json();
+      if (errJson?.mensaje) detalle = errJson.mensaje;
+    } catch {}
+    throw { status: res.status, message: detalle };
   }
   const text = await res.text(); // PUT devuelve 204 sin cuerpo
   return text ? JSON.parse(text) : null;
@@ -37,3 +42,14 @@ export const crear = (recurso, d) => request(`/api/${recurso}`, { method: "POST"
 export const actualizar = (recurso, id, d) =>
   request(`/api/${recurso}/${id}`, { method: "PUT", body: JSON.stringify({ id, ...d }) });
 export const eliminar = (recurso, id) => request(`/api/${recurso}/${id}`, { method: "DELETE" });
+
+// Nuevos endpoints de la propuesta: Historial por moto y Repuestos por reparación
+export const obtenerHistorialMoto = (motoId) => request(`/api/motocicletas/${motoId}/reparaciones`);
+export const listarRepuestosReparacion = (reparacionId) => request(`/api/reparaciones/${reparacionId}/repuestos`);
+export const agregarRepuestoReparacion = (reparacionId, repuestoId, cantidad) =>
+  request(`/api/reparaciones/${reparacionId}/repuestos`, {
+    method: "POST",
+    body: JSON.stringify({ repuestoId: Number(repuestoId), cantidad: Number(cantidad) }),
+  });
+export const quitarRepuestoReparacion = (registroId) =>
+  request(`/api/reparacion-repuestos/${registroId}`, { method: "DELETE" });

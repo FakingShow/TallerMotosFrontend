@@ -1,10 +1,12 @@
 // Configuración de las entidades. Los nombres de recurso y de propiedades
-// tipo: texto | entero | decimal | fechahora
+// tipo: texto | entero | decimal | fechahora | select
 const ahora = () => {
   const d = new Date();
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0, 16); // YYYY-MM-DDTHH:mm (hora local)
 };
+
+export const ESTADOS_REPARACION = ["Pendiente", "En proceso", "Lista", "Entregada"];
 
 export const ENTIDADES = {
   motocicletas: {
@@ -24,7 +26,7 @@ export const ENTIDADES = {
     campos: [
       { name: "descripcion", label: "Descripción", tipo: "texto" },
       { name: "costo", label: "Costo", tipo: "decimal" },
-      { name: "estado", label: "Estado", tipo: "texto", defecto: () => "Pendiente" },
+      { name: "estado", label: "Estado", tipo: "select", opciones: ESTADOS_REPARACION, defecto: () => "Pendiente" },
       { name: "fecha", label: "Fecha", tipo: "fechahora", defecto: ahora },
       { name: "motocicletaId", label: "ID de la motocicleta", tipo: "entero" },
     ],
