@@ -1,29 +1,23 @@
-# Taller de Motos – Cliente React (Proyecto 2)
+# Sistema de Gestión para Taller de Motos y Repuestos – Cliente React
 
-Aplicación React que consume la API TallerMotosAPI (ASP.NET Core minimal API + SQLite).
-Entidad administrada: **Clientes** (`/api/clientes`).
+Aplicación web desarrollada en React + Vite que consume la API **TallerMotosAPI** (ASP.NET Core Minimal API + SQLite).
 
-## Ejecutar localmente
-1. `npm install`
-2. Copie `.env.example` a `.env` y ponga la URL pública de la API en `VITE_API_URL`.
-3. `npm run dev` y abra http://localhost:5173
+## Módulos y funcionalidades implementadas
+* **Autenticación y Roles:** Control de acceso diferenciado para **Administrador** (gestión completa) y **Mecánico** (consulta y actualización de trabajos e inventario utilizado).
+* **Clientes:** Registro, consulta, edición y eliminación de clientes.
+* **Motocicletas:** Administración de motocicletas asociadas a clientes y consulta de **historial cronológico de reparaciones** por vehículo.
+* **Órdenes de Reparación:** Gestión de trabajos con estados definidos (`Pendiente`, `En proceso`, `Lista`, `Entregada`), búsqueda por cliente/placa/estado y asignación de **repuestos utilizados** con descuento automático de stock.
+* **Repuestos (Inventario):** Control de existencias, códigos y precios de repuestos disponibles.
 
-> Requisito: la API debe tener CORS habilitado (ver `CORS_PATCH_API.md`).
+## Requisitos mínimos para ejecutar
+* **Node.js** (v18 o superior) y `npm`.
+* **.NET SDK 8.0** o superior *(únicamente si desea ejecutar la API de forma local)*.
 
-## Credenciales de prueba
-Usuario `admin` / contraseña `admin123` 
-.
+## Ejecución local
 
-## Endpoints usados
-| Función | Método y ruta |
-|---|---|
-| Login | POST /api/auth/login |
-| Listar | GET /api/clientes |
-| Consultar por id | GET /api/clientes/{id} |
-| Agregar | POST /api/clientes |
-| Actualizar | PUT /api/clientes/{id} |
-| Eliminar | DELETE /api/clientes/{id} |
-
-## Publicar (Netlify / Vercel / Render Static Site)
-- Build command: `npm run build` — Publish directory: `dist`
-- Variable de entorno: `VITE_API_URL` = URL pública de la API
+### 1. Descargar y levantar el Frontend
+```bash
+git clone [https://github.com/FakingShow/TallerMotosFrontend.git](https://github.com/FakingShow/TallerMotosFrontend.git)
+cd TallerMotosFrontend
+npm install
+npm run dev
