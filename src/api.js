@@ -1,5 +1,5 @@
-// URL base de la API (se define en .env -> VITE_API_URL)
-const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+// URL base de la API 
+const BASE = (import.meta.env.VITE_API_URL || "https://tallermotosapi.onrender.com").replace(/\/$/, "");
 
 async function request(path, options = {}) {
   let res;
